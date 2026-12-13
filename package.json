@@ -9,7 +9,7 @@
     "build:all": "npm run build:wasm && npm run build",
     "build:wasm": "bash engine/build/build-wasm.sh",
     "preview": "vite preview",
-    "test": "node --test tests/unit/",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
     "check:dist": "node scripts/check-dist.mjs",
     "test:browser": "node scripts/browser-tests.mjs",
     "bench": "node scripts/bench.mjs"
