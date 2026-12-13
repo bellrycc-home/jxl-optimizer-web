@@ -20,17 +20,19 @@ export function outputPathFor(item) {
   return `${folder}${base}.jxl`;
 }
 
-/** Ensures unique paths inside the ZIP, preserving folders. */
+/** Ensures unique, sanitized paths inside the ZIP, preserving folders. */
 export function uniquePath(path, used) {
-  let candidate = path;
+  const clean = sanitizePath(path) || 'imagen.jxl';
+  const slash = clean.lastIndexOf('/');
+  const folder = slash >= 0 ? clean.slice(0, slash + 1) : '';
+  const name = clean.slice(slash + 1);
+  const dot = name.lastIndexOf('.');
+  const base = dot > 0 ? name.slice(0, dot) : name;
+  const ext = dot > 0 ? name.slice(dot) : '';
+
+  let candidate = clean;
   let counter = 1;
   while (used.has(candidate.toLowerCase())) {
-    const slash = candidate.lastIndexOf('/');
-    const folder = slash >= 0 ? candidate.slice(0, slash + 1) : '';
-    const name = candidate.slice(slash + 1);
-    const dot = name.lastIndexOf('.');
-    const base = dot > 0 ? name.slice(0, dot) : name;
-    const ext = dot > 0 ? name.slice(dot) : '';
     candidate = `${folder}${base}-${counter}${ext}`;
     counter += 1;
   }

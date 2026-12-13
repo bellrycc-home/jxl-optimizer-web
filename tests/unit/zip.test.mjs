@@ -64,7 +64,7 @@ test('caracteres Unicode en nombres', async () => {
 test('report.csv: BOM, cabecera y una fila por elemento, con escapado', async () => {
   const items = [item('a.png', 'A'), item('bad.png', '', 'error')];
   const files = await unzip((await buildZipAsync(items)).blob);
-  const text = strFromU8(files['report.csv']);
+  const text = new TextDecoder('utf-8', { ignoreBOM: true }).decode(files['report.csv']);
   assert.ok(text.startsWith('\uFEFF'));
   const lines = text.slice(1).split(/\r?\n/).filter(Boolean);
   assert.equal(lines.length, items.length + 1);
