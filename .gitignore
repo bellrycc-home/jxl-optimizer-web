@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-*/
+*.log
+npm-debug.log*
+.DS_Store
+.vite/
+tmp/
+bench-results/
+# Never commit test images or local conversion output
+*.jxl
+test-images/
