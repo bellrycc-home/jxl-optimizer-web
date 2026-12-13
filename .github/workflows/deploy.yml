@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm install --no-audit --no-fund
       # The WASM binaries in public/wasm are versioned in Git (see README), so
       # CI does not need Emscripten. Run `npm run build:wasm` locally to change them.
       - run: npm test
